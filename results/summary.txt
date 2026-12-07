@@ -1,0 +1,55 @@
+ENEE 630 Project (Python)
+1000 frames, seed 630, sample rate 80 kHz
+
+Part I: polyphase filters
+----------------------------------------------------------------
+Group delay of each filter  15 samples
+Group delay of T1 and T2    30 samples
+Delay of the full tree      210 samples
+
+One stage                             Option 1          Option 2
+Alias-free                                 Yes                No
+PR                                          No                No
+
+Table 1: average MSE                  Option 1          Option 2
+Type I: random data                    0.07253           0.01915
+Type II: band pass                     0.06267           0.00087
+
+Part II: data scrambler
+----------------------------------------------------------------
+Code                        part2_matlab/run_part2.m (MATLAB)
+Table 2 equals Table 1      Yes
+
+Items 2a to 2c: MSE against SNR
+----------------------------------------------------------------
+Option 2, average MSE at 0, 10, and 20 dB
+
+Type I                              0 dB       10 dB       20 dB
+2a: no offset                     0.0695      0.0286      0.0203
+2b: +156.25 Hz                    0.0914      0.0654      0.0622
+2b: -156.25 Hz                    0.0907      0.0641      0.0610
+2c: 25 Hz                         0.0893      0.0614      0.0575
+
+Type II                             0 dB       10 dB       20 dB
+2a: no offset                     0.0303      0.0096      0.0032
+2b: +156.25 Hz                    0.0529      0.0444      0.0434
+2b: -156.25 Hz                    0.0529      0.0444      0.0434
+2c: 25 Hz                         0.0516      0.0420      0.0408
+
+RX cost for one frame
+----------------------------------------------------------------
+
+Form                               Mult.   Additions       Words
+Direct form                      222,208     218,624         300
+Polyphase                         12,288      30,464          66
+
+Mini-project: Kalman filter
+----------------------------------------------------------------
+Prices                      AAPL, 1464 days to 2026-10-30
+Steady-state gain           0.0951
+RMSE, Kalman                7.59 USD
+RMSE, last price            3.40 USD
+Lag-1 error correlation     0.89 (Kalman), 0.04 (last price)
+Next-day prediction         342.34 USD
+
+Finished in 27 s. See results/.

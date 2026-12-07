@@ -1,0 +1,18 @@
+ENEE 630 Project, Part II: data scrambler (MATLAB)
+1000 frames, Option 1: F1(z) = -H1(z)
+
+Table 2                           MSE   Additions  Multiplications
+Type I: random data           0.07253       8,196            4,096
+Type II: band pass            0.06267       8,196            4,096
+
+MSE without the scrambler   0.07253 and 0.06267
+Change in the RX output     None, bit-exact
+
+Operations for one frame       Additions  Multiplications
+Mask Re and Im                         0            2,048
+Map b to 1 - 2b                    2,048            2,048
+PN bits (XOR)                      6,144                0
+Four keys                              4                0
+Total, one side                    8,196            4,096
+
+Finished in 3 s. See results/part2/.
