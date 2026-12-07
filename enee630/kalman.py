@@ -6,7 +6,7 @@ R_DEFAULT = 1e-2
 
 
 def kalman_predict(y, v, q=Q_DEFAULT, r=R_DEFAULT):
-    """Run the filter on state [P, V]. Returns next-day predictions, estimates, and gains."""
+    """Run the filter on state [P, V]. Returns next-day predictions and estimates."""
     f = np.array([[1.0, 1.0], [0.0, 0.0]])
     g = np.array([0.0, 1.0])
     h = np.array([1.0, 0.0])
@@ -14,8 +14,8 @@ def kalman_predict(y, v, q=Q_DEFAULT, r=R_DEFAULT):
     state = np.array([y[0], v[0]])
     cov = np.diag([r, 0.0])
     n = len(y)
-    predicted, filtered, gain = np.empty(n), np.empty(n), np.empty(n)
-    predicted[0], filtered[0], gain[0] = np.nan, y[0], 1.0
+    predicted, filtered = np.empty(n), np.empty(n)
+    predicted[0], filtered[0] = np.nan, y[0]
     for t in range(1, n):
         state = f @ state + g * v[t]
         cov = f @ cov @ f.T + q_matrix
@@ -23,8 +23,8 @@ def kalman_predict(y, v, q=Q_DEFAULT, r=R_DEFAULT):
         k = cov @ h / (h @ cov @ h + r)
         state = state + k * (y[t] - h @ state)
         cov = cov - np.outer(k, h @ cov)
-        filtered[t], gain[t] = state[0], k[0]
-    return predicted, filtered, gain
+        filtered[t] = state[0]
+    return predicted, filtered
 
 
 def steady_gain(q, r):

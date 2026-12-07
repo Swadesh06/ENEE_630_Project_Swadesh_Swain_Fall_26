@@ -60,7 +60,7 @@ In MATLAB, in the Command Window, set the current folder to the repository folde
 run('part2_matlab/run_part2.m')
 ```
 
-Or alternatively run this terminal command which does the same.
+Or alternatively run this terminal command which does the same. This command needs MATLAB on the PATH.
 
 ```bash
 matlab -batch "run('part2_matlab/run_part2.m')"
@@ -72,8 +72,8 @@ The run prints Table 2 and writes `results/part2/`.
 
 | Argument | Result |
 | --- | --- |
-| `--frames N` | Uses N frames. The default is 1000. |
-| `--refresh-prices` | Downloads new prices. The default uses `data/aapl_close.csv`. |
+| `--frames N` | Uses N frames. The default is 1000. This option writes over the result files, so run `python run_all.py` again to get the 1000-frame results back. |
+| `--refresh-prices` | Downloads the same AAPL prices again (4 January 2021 to 30 October 2026) and writes them to `data/aapl_close.csv`. The default uses this saved file. |
 
 ## File tree of this repo and their contents
 
@@ -107,8 +107,8 @@ The run prints Table 2 and writes `results/part2/`.
 | `enee630/tables.py` | CSV result tables |
 | `enee630/console.py` | Terminal layout |
 | `data/aapl_close.csv` | Cached AAPL closing prices |
-| `results/part1/` | Part I figures and Table 1 |
+| `results/part1/` | Part I figures, Table 1, group delays, alias gain, and NMSE |
 | `results/part2/` | Part II summary, Table 2, and PN masks |
-| `results/system/` | Items 2a to 2d |
-| `results/kalman/` | Mini-project figures |
+| `results/system/` | Items 2a to 2d, the offset floor model, and the RX cost |
+| `results/kalman/` | Mini-project figures, prediction errors, and the Q and R study |
 | `results/summary.txt` | Python summary |

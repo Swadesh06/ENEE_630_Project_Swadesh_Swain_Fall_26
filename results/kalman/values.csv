@@ -1,0 +1,9 @@
+quantity,value
+trading_days,1464
+first_day,2021-01-04
+last_day,2026-10-30
+last_close_usd,344.63
+next_day_prediction_usd,342.3410
+steady_gain,0.0951
+daily_change_std_usd,3.4004
+mean_volatility,0.01574

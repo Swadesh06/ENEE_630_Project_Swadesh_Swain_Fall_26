@@ -32,7 +32,7 @@ def matlab_check(table, n_frames):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--frames", type=int, default=N_FRAMES, help="frames for each simulation")
-    parser.add_argument("--refresh-prices", action="store_true", help="download new stock prices")
+    parser.add_argument("--refresh-prices", action="store_true", help="download the stock prices again")
     args = parser.parse_args(argv)
 
     start = time.time()
@@ -85,8 +85,9 @@ def main(argv=None):
     fig.per_frame_figure(r["per_frame"], system)
 
     out.heading("RX cost for one frame")
-    memory = rx_memory_words()
-    direct, *_, final = rx_filter_counts().values()
+    r["rx_memory"] = memory = rx_memory_words()
+    r["rx_ops"] = ops = rx_filter_counts()
+    direct, *_, final = ops.values()
     out.table(["Form", "Mult.", "Additions", "Words"],
               [["Direct form", f"{direct[0]:,}", f"{direct[1]:,}", f"{memory['Direct form']}"],
                ["Polyphase", f"{final[0]:,}", f"{final[1]:,}", f"{memory['Polyphase, balance at TX']}"]])

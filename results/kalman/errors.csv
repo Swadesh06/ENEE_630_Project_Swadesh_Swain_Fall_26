@@ -1,0 +1,3 @@
+predictor,days,rmse_usd,mae_usd,mape_percent,lag1_correlation
+"Kalman, Q = 1e-4, R = 1e-2",1453,7.5926,6.0182,3.0834,0.8908
+Last price,1453,3.4037,2.3864,1.2376,0.0384

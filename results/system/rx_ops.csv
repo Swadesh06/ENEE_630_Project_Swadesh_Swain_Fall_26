@@ -1,0 +1,8 @@
+rx_form,multiplications,additions,reduction
+Direct form,222208,218624,1.0
+Polyphase,111104,107520,2.0
+Zero taps skipped,60928,57344,3.6
+One shared branch,30464,30464,7.3
+Symmetric taps,16128,30464,13.8
+Scale at the inputs,15872,30464,14.0
+Sign and shift for taps 1 and 8,12288,30464,18.1

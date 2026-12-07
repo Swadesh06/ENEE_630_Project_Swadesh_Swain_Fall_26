@@ -35,7 +35,7 @@ def tree_check():
     """Extreme values of the tree transfer functions and the white-input prediction."""
     out = {}
     for option in (1, 2):
-        t, alias = tree_transfer(option)
+        _, alias = tree_transfer(option)
         out[option] = {"alias_max": float(np.abs(alias).max()), "white_nmse_db": float(white_nmse_db(option))}
     return out
 
@@ -97,7 +97,7 @@ def stock_study(refresh=False):
     volatility = rolling_volatility(daily_returns(close)).dropna()
     y = close.loc[volatility.index].to_numpy()
     v = volatility.to_numpy()
-    predicted, filtered, _ = kalman_predict(y, v)
+    predicted, filtered = kalman_predict(y, v)
 
     def row(q, r):
         return {"q": q, "r": r, "gain": float(steady_gain(q, r)),

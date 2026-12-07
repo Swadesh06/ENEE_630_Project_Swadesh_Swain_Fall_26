@@ -30,8 +30,8 @@ def pn_sequences(n_frames):
     out = []
     for k, length in enumerate(BAND_LENGTH):
         key = keys(frames, k)
-        out.append((1 - 2 * lfsr_bits(key, PN1_TAPS, length).astype(np.int8),
-                    1 - 2 * lfsr_bits(key, PN2_TAPS, length).astype(np.int8)))
+        out.append((1 - 2 * lfsr_bits(key, PN1_TAPS, length),
+                    1 - 2 * lfsr_bits(key, PN2_TAPS, length)))
     return out
 
 
