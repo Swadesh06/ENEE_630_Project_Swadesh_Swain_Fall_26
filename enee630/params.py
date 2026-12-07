@@ -1,4 +1,4 @@
-"""Project constants."""
+"""Here parameters and constants are defined for ease of use throughout"""
 import numpy as np
 
 FRAME = 1024

@@ -2,7 +2,7 @@
 
 Multirate TX/RX system and Kalman stock predictor. Part II is in MATLAB. All other parts are in Python.
 
-## Deliverables
+## Project Deliverables and their location in the repository
 
 | Item in the project guidelines | Code | Results |
 | --- | --- | --- |
@@ -15,8 +15,6 @@ Multirate TX/RX system and Kalman stock predictor. Part II is in MATLAB. All oth
 
 - Python 3.10 or later.
 - MATLAB for Part II.
-
-No compile step is necessary.
 
 ## Run Part I, items 2a to 2d, and the mini-project (Python)
 
@@ -56,7 +54,7 @@ python run_all.py
 
 ## Run Part II (MATLAB)
 
-In MATLAB, set the current folder to the repository folder. Then run this command.
+In MATLAB, in the Command Window, set the current folder to the repository folder (for example, `cd('/path/to/ENEE_630_Project_Swadesh_Swain_Fall_26')`). Then run this command.
 
 ```matlab
 run('part2_matlab/run_part2.m')
@@ -70,9 +68,9 @@ matlab -batch "run('part2_matlab/run_part2.m')"
 
 The run prints Table 2 and writes `results/part2/`.
 
-## Options (Python)
+## Modifiable Arguments (Python)
 
-| Option | Result |
+| Argument | Result |
 | --- | --- |
 | `--frames N` | Uses N frames. The default is 1000. |
 | `--refresh-prices` | Downloads new prices. The default uses `data/aapl_close.csv`. |

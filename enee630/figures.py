@@ -1,4 +1,4 @@
-"""Figures."""
+"""This file makes all plots and visualizations"""
 from pathlib import Path
 
 import matplotlib
@@ -29,21 +29,18 @@ REFERENCE = dict(color=MUTED, ls=":", lw=1.0, label=r"Option 2, $\Delta f = 0$ (
 
 
 def save(fig, folder, name):
-    """Write one figure as PNG."""
     Path(folder).mkdir(parents=True, exist_ok=True)
     fig.savefig(Path(folder) / f"{name}.png", dpi=300)
     plt.close(fig)
 
 
 def decimal_log_axis(ax, ticks):
-    """Label a log axis with plain decimal numbers."""
     ax.yaxis.set_ticks(ticks)
     ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
     ax.yaxis.set_minor_formatter(NullFormatter())
 
 
 def pi_axis(ax, top=1.0):
-    """Label a frequency axis in units of pi."""
     ax.set_xlim(0, top)
     ax.set_xlabel(r"$\omega / \pi$")
 
@@ -138,7 +135,6 @@ def tree_figure(folder):
 
 
 def log_ticks(low, high):
-    """Decimal ticks of the 1, 2, 5 series inside a range."""
     ticks = [m * 10.0 ** e for e in range(-5, 1) for m in (1, 2, 5)]
     return [t for t in ticks if low <= t <= high]
 

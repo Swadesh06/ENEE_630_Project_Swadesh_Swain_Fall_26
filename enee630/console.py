@@ -1,11 +1,11 @@
-"""Plain terminal layout."""
+"""This file just prints the outputs in the terminal in an aligned way so that 
+everything is readable in the terminal itself"""
 
 WIDTH = 64
 LABEL = 28
 
 
 class Console:
-    """Print aligned text and keep a copy for the summary file."""
 
     def __init__(self):
         self.lines = []

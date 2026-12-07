@@ -1,4 +1,4 @@
-"""CSV result tables."""
+"""This file builds the csv result tables used for the report."""
 import csv
 from pathlib import Path
 
